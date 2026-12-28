@@ -51,20 +51,28 @@ export function minutesByDay(studySessions) {
     .map(([date, minutes]) => ({ date, minutes }));
 }
 
+export function dailyPace(sessions) {
+  const days = minutesByDay(sessions);
+  if (!days.length) return "No active days";
+  const total = days.reduce((sum, day) => sum + day.minutes, 0);
+  return formatDuration(Math.round(total / days.length)) + " per active day";
+}
+
 function renderMetrics(studySessions) {
   const summary = summarizeSessions(studySessions);
   const metrics = [
-    ["Focused time", formatDuration(summary.totalMinutes)],
+    ["Focused time", formatDuration(summary.totalMinutes), dailyPace(studySessions)],
     ["Active courses", String(summary.courseCount)],
     ["Average session", formatDuration(summary.averageMinutes)]
   ];
 
   return metrics
     .map(
-      ([label, value]) => `
+      ([label, value, detail]) => `
         <article class="metric-card">
           <span class="metric-label">${label}</span>
           <strong class="metric-value">${value}</strong>
+          ${detail ? `<small>${detail}</small>` : ""}
         </article>`
     )
     .join("");
