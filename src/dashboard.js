@@ -81,10 +81,10 @@ function renderChart(studySessions) {
       return `
         <div class="chart-day">
           <span class="chart-value">${minutes}m</span>
-          <div class="chart-track" aria-label="${dayFormatter.format(parsedDate)}: ${minutes} minutes">
+          <div class="chart-track" aria-hidden="true">
             <span class="chart-bar" style="height: ${height}%"></span>
           </div>
-          <span class="chart-label">${dayFormatter.format(parsedDate)}</span>
+          <span class="chart-label">${dayFormatter.format(parsedDate)}<br>${dateFormatter.format(parsedDate)}</span>
         </div>`;
     })
     .join("");
