@@ -91,6 +91,10 @@ function renderChart(studySessions) {
 }
 
 function renderRows(studySessions) {
+  if (!studySessions.length) {
+    return '<tr><td colspan="4">No study sessions recorded.</td></tr>';
+  }
+
   return [...studySessions]
     .sort((left, right) => right.date.localeCompare(left.date))
     .map(
@@ -112,6 +116,10 @@ export function renderDashboard(studySessions, root = document) {
   root.querySelector("#session-count").textContent = `${studySessions.length} sessions`;
 
   const dates = minutesByDay(studySessions);
+  if (!dates.length) {
+    root.querySelector("#week-label").textContent = "No dates recorded";
+    return;
+  }
   if (dates.length > 0) {
     const first = new Date(`${dates[0].date}T00:00:00Z`);
     const last = new Date(`${dates.at(-1).date}T00:00:00Z`);
