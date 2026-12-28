@@ -90,6 +90,13 @@ function renderChart(studySessions) {
     .join("");
 }
 
+const historyDate = new Intl.DateTimeFormat("en-SG", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC"
+});
+
 function renderRows(studySessions) {
   return [...studySessions]
     .sort((left, right) => right.date.localeCompare(left.date))
@@ -98,7 +105,7 @@ function renderRows(studySessions) {
         <tr>
           <td><span class="course-pill">${escapeHtml(session.course)}</span></td>
           <td>${escapeHtml(session.topic)}</td>
-          <td>${dateFormatter.format(new Date(`${session.date}T00:00:00Z`))}</td>
+          <td>${historyDate.format(new Date(`${session.date}T00:00:00Z`))}</td>
           <td>${formatDuration(session.minutes)}</td>
         </tr>`
     )
@@ -115,7 +122,7 @@ export function renderDashboard(studySessions, root = document) {
   if (dates.length > 0) {
     const first = new Date(`${dates[0].date}T00:00:00Z`);
     const last = new Date(`${dates.at(-1).date}T00:00:00Z`);
-    root.querySelector("#week-label").textContent = `${dateFormatter.format(first)}–${dateFormatter.format(last)}`;
+    root.querySelector("#week-label").textContent = `${historyDate.formatRange(first, last)}`;
   }
 }
 
