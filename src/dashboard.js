@@ -90,6 +90,16 @@ function renderChart(studySessions) {
     .join("");
 }
 
+export function revisitCount(sessions) {
+  const firstDates = new Map();
+  const revisited = new Set();
+  for (const { course, date } of sessions) {
+    if (!firstDates.has(course)) firstDates.set(course, date);
+    if (firstDates.get(course) !== date) revisited.add(course);
+  }
+  return revisited.size;
+}
+
 function renderRows(studySessions) {
   return [...studySessions]
     .sort((left, right) => right.date.localeCompare(left.date))
@@ -109,7 +119,7 @@ export function renderDashboard(studySessions, root = document) {
   root.querySelector("#metric-grid").innerHTML = renderMetrics(studySessions);
   root.querySelector("#study-chart").innerHTML = renderChart(studySessions);
   root.querySelector("#session-rows").innerHTML = renderRows(studySessions);
-  root.querySelector("#session-count").textContent = `${studySessions.length} sessions`;
+  root.querySelector("#session-count").textContent = `${studySessions.length} sessions · Courses studied on multiple days: ${revisitCount(studySessions)}`;
 
   const dates = minutesByDay(studySessions);
   if (dates.length > 0) {
